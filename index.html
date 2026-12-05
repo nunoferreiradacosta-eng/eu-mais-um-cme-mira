@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9dfbf"><meta name="description" content="EU+1 CME Mira — cartão digital de acompanhamento de cinco pessoas">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>EU+1 | CME Mira</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#4269b2;background:#f3f6f7}*{box-sizing:border-box}
+body{margin:0}main{max-width:950px;padding:12px 12px 32px;margin:auto}button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #264a87;outline-offset:3px}
+.card{margin:12px 0;border-radius:14px;box-shadow:0 6px 20px #2c49781d;overflow:hidden}
+.front{background:#a9dfbf;min-height:530px;padding:42px 38px;display:flex;flex-direction:column;justify-content:space-between;gap:65px}
+.people{display:grid;gap:12px}.person{background:white;border-radius:7px;display:flex;align-items:center;min-height:55px;font-weight:bold;font-size:1.55rem;padding-left:17px}
+.person input{background:transparent;color:#4269b2;flex:1;min-width:0;width:100%;height:55px;border:0;padding:10px 12px}
+.frontfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:22px}
+.wordmark{color:white;font-size:clamp(4.5rem,15vw,9rem);font-weight:900;letter-spacing:-.08em;white-space:nowrap;line-height:.9}.wordmark .plus{color:#4269b2}
+.motto{font-size:clamp(1.05rem,3vw,1.8rem);color:white;font-weight:750;line-height:1.35}
+.motto strong{display:block;color:#4269b2;background:#94b5df;padding:0 4px;white-space:nowrap}
+.church{font-weight:900;letter-spacing:.08em;text-align:right;font-size:1.05rem;margin-top:12px}
+.back{background:#aec2e1;padding:30px 32px 38px}.backhead{display:grid;grid-template-columns:37% 1fr;align-items:center;margin-bottom:12px}
+.backhead .tag{background:white;display:inline-block;padding:6px 12px;border-radius:5px;font-weight:800}
+.backhead h2{color:white;font-size:2.4rem;margin:0;text-align:right;font-weight:500}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:1.1rem;padding:8px 0 15px}
+th:nth-child(-n+5){width:6.5%}th:nth-child(6){width:67.5%;text-align:left}
+td{font-size:1.05rem;font-weight:bold;border-bottom:2px solid #dfe8f4;padding:12px 4px}tr:last-child td{border-bottom:0}
+td.dot{text-align:center}.dot input{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;background:white;width:22px;height:22px;border:0;border-radius:50%;cursor:pointer;margin:0;vertical-align:middle}
+.dot input:checked{background:#4269b2}.dot input:checked:after{content:"✓";font-size:17px;color:white;font-weight:bold}
+.controls{margin:18px 0;border-radius:14px;background:white;padding:22px;color:#365078}.controls h2{font-size:1.3rem;margin:0 0 8px;color:#4269b2}.controls p{line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.btn{border:1px solid #b1c2d7;border-radius:9px;padding:11px 15px;background:#f8fbff;color:#315b9f;font-weight:bold;min-height:44px}.btn.primary{background:#4269b2;color:white}.btn.danger{color:#9e2f2f;border-color:#dfa5a5}
+.progressline{display:flex;justify-content:space-between;gap:15px;margin-top:17px;font-weight:bold}.track{height:10px;border-radius:10px;background:#e4edf4;overflow:hidden;margin-top:8px}.fill{height:100%;background:#4269b2;width:0%}
+.note{font-size:.85rem;color:#596d88}#status{min-height:1.3em;font-size:.9rem;font-weight:bold;color:#315b9f}
+footer{text-align:center;font-size:.8rem;color:#6b819a}
+@media(max-width:600px){main{padding:7px}.front{padding:25px 20px;gap:55px;min-height:445px}.person{font-size:1.24rem;min-height:50px}.person input{height:50px}.frontfoot{gap:10px}.wordmark{font-size:clamp(3.1rem,16vw,5.6rem)}.motto{font-size:clamp(.85rem,3.3vw,1.3rem)}.church{font-size:.83rem}.back{padding:18px 11px 25px}.backhead h2{font-size:1.9rem}th{font-size:.8rem}td{font-size:.79rem;padding:12px 2px;line-height:1.36}th:nth-child(-n+5){width:8%}th:nth-child(6){width:60%}.dot input{width:19px;height:19px}.dot input:checked:after{font-size:14px}.controls{padding:17px}}
+@media print{body{background:white}main{max-width:100%;padding:0}.card{box-shadow:none;border-radius:0;break-inside:avoid;page-break-after:always}.front{min-height:95vh}.back{min-height:95vh}.controls,footer{display:none}}
+</style></head>
+<body><main>
+<section class="card front" aria-label="Frente do cartão EU+1"><div class="people" id="people"></div>
+<div class="frontfoot"><div class="wordmark">EU<span class="plus">+</span>1</div><div><div class="motto">A sua dedicação<strong>gera transformação</strong></div><div class="church">CME MIRA</div></div></div></section>
+<section class="card back" aria-label="Etapas do cartão EU+1"><div class="backhead"><span><span class="tag">pessoas</span></span><h2>Etapas</h2></div>
+<table><thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">Acompanhamento</th></tr></thead><tbody id="steps"></tbody></table></section>
+<section class="controls"><h2>O meu cartão digital</h2><p>Escreva os cinco nomes na frente do cartão e assinale os círculos no verso. O preenchimento é guardado automaticamente neste telemóvel e navegador.</p>
+<div class="progressline"><span>Etapas concluídas</span><output id="count" aria-live="polite">0 de 40</output></div><div class="track" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+<div class="actions"><button type="button" class="btn primary" id="share">Partilhar aplicação no WhatsApp</button><button type="button" class="btn" id="export">Guardar cópia privada</button><button type="button" class="btn" id="import">Recuperar cópia</button><button type="button" class="btn" id="print">Imprimir / PDF</button><button type="button" class="btn danger" id="reset">Limpar cartão</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden><div id="status" role="status" aria-live="polite"></div>
+<p class="note"><strong>Privacidade:</strong> o botão WhatsApp partilha apenas o link em branco da aplicação, nunca os nomes. Os dados ficam só neste navegador; não são sincronizados. Se mudar de dispositivo ou apagar dados do navegador, use a cópia privada. Não partilhe a cópia ou um PDF preenchido em grupos.</p></section>
+<footer>EU+1 · CME Mira · A sua dedicação gera transformação</footer></main>
+<script>
+(function(){
+"use strict";
+const KEY="eu-mais-um-cme-mira-v1";
+const labels=["Orar","Fazer alguma atividade juntos","Enviar uma mensagem com algum conteúdo edificante (louvor, palavra, texto, versículo)","Compartilhar um testemunho pessoal","Convidar para uma reunião da célula","Convidar para um culto na CME Mira","Apresentar o plano da salvação e fazer um apelo","Estudar a Bíblia juntos"];
+const fresh=()=>({version:1,people:["","","","",""],done:Array.from({length:8},()=>Array(5).fill(false))});
+const valid=v=>v&&Array.isArray(v.people)&&v.people.length===5&&v.people.every(x=>typeof x==="string"&&x.length<=200)&&Array.isArray(v.done)&&v.done.length===8&&v.done.every(x=>Array.isArray(x)&&x.length===5&&x.every(y=>typeof y==="boolean"));
+const el=id=>document.getElementById(id);
+let data=fresh(),storage=true;
+try{let v=localStorage.getItem(KEY);if(v){v=JSON.parse(v);if(valid(v))data=v}}catch(e){storage=false}
+function status(s){el("status").textContent=s}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));storage=true;status("Alterações guardadas neste dispositivo.")}catch(e){storage=false;status("Não foi possível guardar automaticamente. Guarde uma cópia privada.")}}
+function people(){const root=el("people");root.replaceChildren();data.people.forEach((value,i)=>{const label=document.createElement("label");label.className="person";const number=document.createElement("span");number.textContent=(i+1)+".";const input=document.createElement("input");input.type="text";input.maxLength=200;input.autocomplete="off";input.placeholder="Nome da pessoa "+(i+1);input.setAttribute("aria-label","Nome da pessoa "+(i+1));input.value=value;input.addEventListener("input",()=>{data.people[i]=input.value;save()});label.append(number,input);root.append(label)})}
+function progress(){const n=data.done.flat().filter(Boolean).length;el("count").textContent=n+" de 40 · "+Math.round(n/40*100)+"%";el("fill").style.width=(n/40*100)+"%";el("progress").setAttribute("aria-valuenow",n)}
+function steps(){const root=el("steps");root.replaceChildren();labels.forEach((description,s)=>{const tr=document.createElement("tr");for(let i=0;i<5;i++){const td=document.createElement("td");td.className="dot";const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=data.done[s][i];checkbox.setAttribute("aria-label","Pessoa "+(i+1)+": "+description);checkbox.addEventListener("change",()=>{data.done[s][i]=checkbox.checked;progress();save()});td.append(checkbox);tr.append(td)}const td=document.createElement("td");td.textContent=description;tr.append(td);root.append(tr)});progress()}
+function download(filename,content){const blob=new Blob([content],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+el("export").addEventListener("click",()=>{download("EU-mais-1-CME-Mira-copia.json",JSON.stringify(data,null,2));status("Cópia descarregada: guarde-a num local privado.")});
+el("import").addEventListener("click",()=>el("file").click());
+el("file").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>50000)throw Error("Ficheiro demasiado grande");const loaded=JSON.parse(await file.text());if(!valid(loaded))throw Error("Cópia inválida");if(!confirm("Substituir os nomes e as etapas atuais por esta cópia?"))return;data=loaded;people();steps();save();status("Cópia recuperada com sucesso.")}catch(err){status("Não foi possível recuperar a cópia: "+err.message)}finally{e.target.value=""}});
+el("reset").addEventListener("click",()=>{if(!confirm("Apagar todos os nomes e as etapas? Sem uma cópia privada, não poderá recuperar estes dados."))return;data=fresh();people();steps();save();status("Cartão limpo.")});
+el("print").addEventListener("click",()=>window.print());
+el("share").addEventListener("click",async()=>{const url=location.href.split("?")[0].split("#")[0],msg="Cartão digital EU+1 da CME Mira. Preenche as cinco pessoas e acompanha as etapas: "+url;try{if(navigator.share){await navigator.share({title:"EU+1 | CME Mira",text:msg});status("Link partilhado.")}else{window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");status("O WhatsApp foi aberto para partilhar o link.")}}catch(e){if(e.name!=="AbortError")status("Copie a ligação da barra do navegador para partilhar.")}});
+people();steps();if(!storage)status("Aviso: este navegador pode não guardar os dados. Guarde uma cópia privada.");
+})();
+</script></body></html>
